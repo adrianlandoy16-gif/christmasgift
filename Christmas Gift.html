@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Mystery Gift 2026</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #17603b, #082719);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  background: #103b2a;
+  padding: 30px 22px;
+  border-radius: 22px;
+  text-align: center;
+  border: 2px solid #d6b65e;
+  box-shadow: 0 10px 35px #0007;
+}
+
+h1 {
+  color: #f8d878;
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+
+h2 {
+  margin: 8px 0;
+}
+
+.subtitle {
+  color: #c9dfce;
+  margin-bottom: 25px;
+}
+
+textarea {
+  width: 100%;
+  height: 140px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 2px solid #d6b65e;
+  font-size: 16px;
+  resize: vertical;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+.submit {
+  background: #c52d37;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.reset {
+  background: #d6b65e;
+  color: #173b29;
+  margin-top: 20px;
+}
+
+/* GIFT BOX AREA */
+
+#giftArea {
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.gift {
+  position: relative;
+  width: 200px;
+  height: 190px;
+  margin-top: 60px;
+  transform-origin: bottom center;
+}
+
+/* BOX BODY */
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  width: 200px;
+  height: 125px;
+  background: linear-gradient(135deg, #dc3441, #a9162a);
+  border-radius: 5px;
+  box-shadow: 0 15px 25px #0006;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* VERTICAL GOLD RIBBON */
+
+.vertical-ribbon {
+  position: absolute;
+  left: 82px;
+  width: 36px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #e4b94d,
+    #ffe69b,
+    #e4b94d
+  );
+}
+
+/* HORIZONTAL GOLD RIBBON */
+
+.horizontal-ribbon {
+  position: absolute;
+  top: 48px;
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(
+    180deg,
+    #ffe69b,
+    #e4b94d
+  );
+}
+
+/* GIFT LID */
+
+.gift-lid {
+  position: absolute;
+  width: 220px;
+  height: 38px;
+  left: -10px;
+  bottom: 115px;
+  background: linear-gradient(180deg, #f0444b, #d52735);
+  border-radius: 6px;
+  z-index: 4;
+  transform-origin: left bottom;
+  transition: transform 1s cubic-bezier(.2,.8,.3,1);
+  box-shadow: 0 5px 10px #0003;
+}
+
+/* LID RIBBON */
+
+.lid-ribbon {
+  position: absolute;
+  width: 36px;
+  height: 100%;
+  left: 92px;
+  background: linear-gradient(
+    90deg,
+    #e4b94d,
+    #ffe69b,
+    #e4b94d
+  );
+}
+
+/* BOW */
+
+.bow {
+  position: absolute;
+  width: 100px;
+  height: 60px;
+  left: 60px;
+  top: -49px;
+  z-index: 6;
+}
+
+.bow-loop {
+  position: absolute;
+  width: 48px;
+  height: 36px;
+  border: 11px solid #f8d878;
+  border-radius: 50% 50% 50% 15%;
+  top: 8px;
+  background: #d6ad48;
+  box-shadow: 0 2px 4px #0003;
+}
+
+.bow-loop.left {
+  left: 0;
+  transform: rotate(25deg);
+}
+
+.bow-loop.right {
+  right: 0;
+  transform: scaleX(-1) rotate(25deg);
+}
+
+.bow-center {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: #e5b94e;
+  border: 4px solid #ffe69b;
+  border-radius: 50%;
+  left: 38px;
+  top: 15px;
+  z-index: 7;
+}
+
+/* SHAKE ANIMATION */
+
+.gift.shaking {
+  animation: shake .12s infinite;
+}
+
+@keyframes shake {
+  0% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: rotate(-5deg);
+  }
+}
+
+/* OPEN GIFT */
+
+.gift.open .gift-lid {
+  transform: rotate(-115deg) translateY(-20px);
+}
+
+/* NAME REVEAL */
+
+#result {
+  font-size: 30px;
+  font-weight: bold;
+  color: #f8d878;
+  min-height: 45px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+#result.show {
+  animation: reveal .8s ease;
+}
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(.5);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#status {
+  color: #c9dfce;
+  font-weight: bold;
+}
+
+#remaining {
+  color: #f8d878;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #c9dfce;
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 400px) {
+  .container {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  #giftArea {
+    height: 290px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🎄 CHRISTMAS PARTY 2026 🎄</h1>
+  <h2>MYSTERY GIFT</h2>
+
+  <p class="subtitle">
+    A surprise is waiting inside! 🎁
+  </p>
+
+  <!-- NAME INPUT -->
+
+  <div id="setup">
+
+    <p>Enter participant names:</p>
+
+    <textarea
+      id="names"
+      placeholder="Juan&#10;Pedro&#10;Maria&#10;Ana"
+    ></textarea>
+
+    <button class="submit" onclick="submitNames()">
+      SUBMIT NAMES
+    </button>
+
+  </div>
+
+  <!-- GAME -->
+
+  <div id="game" class="hidden">
+
+    <p id="status">
+      Click the mystery gift!
+    </p>
+
+    <!-- CLICKABLE GIFT BOX -->
+
+    <div id="giftArea" onclick="drawName()">
+
+      <div class="gift" id="gift">
+
+        <!-- LID -->
+
+        <div class="gift-lid">
+
+          <div class="lid-ribbon"></div>
+
+          <!-- BOW -->
+
+          <div class="bow">
+
+            <div class="bow-loop left"></div>
+            <div class="bow-loop right"></div>
+            <div class="bow-center"></div>
+
+          </div>
+
+        </div>
+
+        <!-- BOX BODY -->
+
+        <div class="gift-body">
+
+          <div class="vertical-ribbon"></div>
+          <div class="horizontal-ribbon"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- WINNER -->
+
+    <div id="result"></div>
+
+    <p id="remaining"></p>
+
+    <button class="reset" onclick="resetGame()">
+      ↻ RESET GAME
+    </button>
+
+  </div>
+
+  <div class="footer">
+    ✨ MERRY CHRISTMAS & HAPPY EXCHANGE GIFT! ✨
+  </div>
+
+</div>
+
+<script>
+
+let participants = [];
+let isRolling = false;
+let isOpen = false;
+let isFinished = false;
+
+/* REGISTER NAMES */
+
+function submitNames() {
+
+  const input = document.getElementById("names").value;
+
+  participants = input
+    .split(/\n/)
+    .map(name => name.trim())
+    .filter(name => name.length > 0);
+
+  if (participants.length < 2) {
+    alert("Please enter at least 2 participants!");
+    return;
+  }
+
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+
+  document.getElementById("status").textContent =
+    "Click the mystery gift!";
+
+  updateRemaining();
+
+}
+
+/* DRAW RANDOM NAME */
+
+function drawName() {
+
+  if (isRolling || isOpen || isFinished) return;
+
+  if (participants.length === 0) {
+
+    document.getElementById("status").textContent =
+      "🎉 All participants have been picked!";
+
+    return;
+
+  }
+
+  isRolling = true;
+
+  const gift = document.getElementById("gift");
+  const result = document.getElementById("result");
+
+  result.textContent = "";
+  result.classList.remove("show");
+
+  document.getElementById("status").textContent =
+    "🎁 Opening your mystery gift...";
+
+  /* SHAKE */
+
+  gift.classList.add("shaking");
+
+  setTimeout(() => {
+
+    /* STOP SHAKING */
+
+    gift.classList.remove("shaking");
+
+    /* OPEN LID */
+
+    gift.classList.add("open");
+
+    setTimeout(() => {
+
+      /* RANDOM SELECTION */
+
+      const index = Math.floor(
+        Math.random() * participants.length
+      );
+
+      const winner = participants.splice(index, 1)[0];
+
+      /* DISPLAY WINNER */
+
+      result.textContent = "🎉 " + winner + " 🎉";
+
+      result.classList.remove("show");
+
+      void result.offsetWidth;
+
+      result.classList.add("show");
+
+      document.getElementById("status").textContent =
+        "🎊 CONGRATULATIONS! 🎊";
+
+      updateRemaining();
+
+      isRolling = false;
+      isOpen = true;
+
+      /* CLOSE GIFT AFTER 3 SECONDS */
+
+      setTimeout(() => {
+
+        if (participants.length > 0) {
+
+          gift.classList.remove("open");
+
+          document.getElementById("status").textContent =
+            "Click the gift for the next name!";
+
+          isOpen = false;
+
+        } else {
+
+          document.getElementById("status").textContent =
+            "🎄 Everyone has been picked! 🎄";
+
+          isFinished = true;
+
+        }
+
+      }, 3000);
+
+    }, 1000);
+
+  }, 1800);
+
+}
+
+/* UPDATE COUNTER */
+
+function updateRemaining() {
+
+  document.getElementById("remaining").textContent =
+    "Remaining participants: " + participants.length;
+
+}
+
+/* RESET GAME */
+
+function resetGame() {
+
+  if (!confirm("Are you sure you want to reset the game?")) {
+    return;
+  }
+
+  participants = [];
+  isRolling = false;
+  isOpen = false;
+  isFinished = false;
+
+  document.getElementById("names").value = "";
+
+  document.getElementById("setup").classList.remove("hidden");
+  document.getElementById("game").classList.add("hidden");
+
+  document.getElementById("gift").classList.remove(
+    "open",
+    "shaking"
+  );
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("remaining").textContent = "";
+
+}
+
+</script>
+
+</body>
+</html>
